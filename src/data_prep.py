@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 
-# آدرس پوشه‌ی اصلی پروژه (یک پوشه بالاتر از src)
+# آدرس پوشه‌ی اصلی پروژه 
 project_dir = Path(__file__).resolve().parent.parent
 
 def prepare_data():
@@ -17,12 +17,12 @@ def prepare_data():
     X = df.drop(columns="Class")
     y = df["Class"]
 
-    # 3. تقسیم به train و test (استراتیفای)
+    # 3.split
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42, stratify=y
     )
 
-    # 4. scaling (فقط روی train فیت می‌شود)
+    # 4. scaling 
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
