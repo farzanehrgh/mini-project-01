@@ -4,6 +4,8 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+#fraud_detection.ipynb
+
 project_dir=Path(__file__).resolve().parent.parent
 THRESHOLD=0.3
 
@@ -28,7 +30,7 @@ def predict(data):
         "status": "success",
     }
 
-
+#output.json
 if __name__ == "__main__":
     
     input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else project_dir / "input.json"

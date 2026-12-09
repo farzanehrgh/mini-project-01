@@ -6,6 +6,8 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,confusion_matrix)
 from data_prep import prepare_data
 
+#fraud_detection.ipynb
+
 project_dir = Path(__file__).resolve().parent.parent
 FINAL_THRESHOLD = 0.3
 
@@ -43,7 +45,7 @@ def train_models():
     final_pred = (knn_proba >= FINAL_THRESHOLD).astype(int)
     evaluate(f"FINAL MODEL: KNN (K=5), threshold {FINAL_THRESHOLD}", y_test, final_pred)
 
-    # SAVE
+    # save pkl--->binary
     (project_dir / "models").mkdir(exist_ok=True)
     joblib.dump(knn_model, project_dir / "models" / "model.pkl")
     print("Final model saved to models/model.pkl !")

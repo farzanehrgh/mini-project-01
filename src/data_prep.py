@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
-
+#fraud_detection.ipynb
 # آدرس پوشه‌ی اصلی پروژه 
 project_dir = Path(__file__).resolve().parent.parent
 
@@ -27,7 +27,7 @@ def prepare_data():
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    # 5. ذخیره‌ی scaler
+    # 5. save scaler ---->pkl->binary
     (project_dir / "models").mkdir(exist_ok=True)
     joblib.dump(scaler, project_dir / "models" / "scaler.pkl")
 
