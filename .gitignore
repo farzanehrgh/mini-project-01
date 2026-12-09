@@ -3,7 +3,3 @@
 data/creditcard.csv
 __pycache__/
 .ipynb_checkpoints/
-
-README.md
-requirements.txt
-reports/experiments.md
